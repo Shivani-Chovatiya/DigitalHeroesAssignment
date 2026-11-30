@@ -14,7 +14,17 @@ const errorHandler = require("./middleware/errorHandler");
 const { startUploadCleanup } = require("./services/uploadCleanup");
 
 const app = express();
-app.use(cors());
+const allowedOrigins = ["http://localhost:5173", process.env.CLIENT_URL].filter(
+  Boolean,
+);
+
+// app.use(cors());
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  }),
+);
 app.post(
   "/api/webhooks/stripe",
   express.raw({ type: "application/json" }),
