@@ -4,11 +4,11 @@ A custom web-to-print platform for a six-division print business: labels & stick
 
 Built for the Digital Heroes PRD (Level 2, 2026 edition).
 
-|               |                                                    |
-| ------------- | -------------------------------------------------- |
-| **Live site** | https://digital-heroes-assignment-gamma.vercel.app |
-| **API**       | `<LIVE_API_URL>` (fill in your Render URL)         |
-| **Payments**  | Stripe, **test mode only**                         |
+|               |                                                              |
+| ------------- | ------------------------------------------------------------ |
+| **Live site** | https://digital-heroes-assignment-gamma.vercel.app           |
+| **API**       | https://digitalheroesassignment-v4n8.onrender.com/api/health |
+| **Payments**  | Stripe, **test mode only**                                   |
 
 ---
 
