@@ -66,7 +66,7 @@ export default function Navbar() {
 
       {open && (
         <nav className="md:hidden border-t border-line bg-cream px-4 py-4 flex flex-col gap-4">
-          {links.map((l) => (
+          {nav.map((l) => (
             <Link
               key={l.to}
               to={l.to}
