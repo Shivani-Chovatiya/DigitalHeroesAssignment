@@ -17,6 +17,7 @@ Built for the Digital Heroes PRD (Level 2, 2026 edition).
 | Role          | Email                         | Password       |
 | ------------- | ----------------------------- | -------------- |
 | Administrator | `admin@digitalheroes.test`    | `Admin@123`    |
+| Shivani       | `chovatiyashivani@gmail.com`  | `Shivu123`     |
 | Customer      | `customer@digitalheroes.test` | `Customer@123` |
 
 Payments use Stripe **test mode**. No real money moves.
