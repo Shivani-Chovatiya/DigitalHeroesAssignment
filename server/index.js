@@ -38,11 +38,13 @@ app.use("/api/dashboard", require("./routes/dashboard"));
 app.use("/api/gallery", require("./routes/gallery"));
 app.use("/api/uploads", require("./routes/uploads"));
 
-connectDB().then(() => {
-  startUploadCleanup();
-  // app.listen(process.env.PORT || 5000, () => console.log("Server running"));
-});
+connectDB();
+// .then(() => {
+// startUploadCleanup();
+// app.listen(process.env.PORT || 5000, () => console.log("Server running"));
+// });
 
 app.listen(process.env.PORT || 5000, () => {
+  startUploadCleanup();
   console.log(`Server running on port ${process.env.PORT || 5000}`);
 });
