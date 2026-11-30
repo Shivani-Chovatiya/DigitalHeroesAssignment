@@ -38,7 +38,7 @@ export default function AuthPage({ mode }) {
   return (
     <section className="mx-auto max-w-md px-4 py-16">
       <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent-dark mb-3">
-        § {isLogin ? "Sign in" : "Create account"}
+        {isLogin ? "Sign in" : "Create account"}
       </p>
       <h1 className="font-display text-4xl font-bold mb-8">
         {isLogin ? "Welcome" : "Join"}{" "}

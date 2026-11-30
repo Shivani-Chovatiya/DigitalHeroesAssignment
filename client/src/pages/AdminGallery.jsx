@@ -81,7 +81,7 @@ export default function AdminGallery() {
     <section className="mx-auto max-w-6xl px-4 py-12">
       <AdminNav />
       <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent-dark">
-        § Admin · Gallery
+        Admin · Gallery
       </p>
       <h1 className="font-display text-3xl sm:text-4xl font-bold">
         Manage the work gallery

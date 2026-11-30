@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 const crypto = require("crypto");
 
-// The production pipeline from the PRD (§11)
+// The production pipeline from the PRD ( 11)
 const ORDER_STATUSES = [
   "quote",
   "order",

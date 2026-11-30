@@ -7,7 +7,7 @@ export default function Products() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-16">
       <SectionHeading
-        label="§ 01 · Product hub"
+        label="  01 · Product hub"
         title="Choose a"
         accent="range."
         text="Configure any product and see the price instantly."

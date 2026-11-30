@@ -76,9 +76,18 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
-          <Button to="/login" onClick={() => setOpen(false)}>
+          {/* <Button to="/login" onClick={() => setOpen(false)}>
             Sign in
-          </Button>
+          </Button> */}
+          {user ? (
+            <Button onClick={logout} className="min-h-10 px-5 cursor-pointer">
+              Logout
+            </Button>
+          ) : (
+            <Button to="/login" className="min-h-10 px-5">
+              Sign in
+            </Button>
+          )}
         </nav>
       )}
     </header>

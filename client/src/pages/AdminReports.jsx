@@ -62,7 +62,7 @@ export default function AdminReports() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent-dark">
-            § Admin · Reports
+            Admin · Reports
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-bold">
             Orders &{" "}

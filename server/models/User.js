@@ -13,7 +13,7 @@ const userSchema = new mongoose.Schema(
     },
     password: { type: String, required: true, minlength: 6, select: false },
     role: { type: String, enum: ["customer", "admin"], default: "customer" },
-    // Extensible toward corporate / multi-account ordering (PRD §14)
+    // Extensible toward corporate / multi-account ordering (PRD  14)
     company: { type: String, default: "" },
     phone: { type: String, default: "" },
     disabled: { type: Boolean, default: false },

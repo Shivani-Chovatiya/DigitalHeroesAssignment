@@ -45,7 +45,7 @@ export default function Gallery() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-16">
       <SectionHeading
-        label="§ Gallery · Live work"
+        label="  Gallery · Live work"
         title="Real print,"
         accent="real results."
         text="Recent work from all six divisions."

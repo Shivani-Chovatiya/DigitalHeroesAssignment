@@ -87,7 +87,7 @@ export default function ReorderPage() {
         <ArrowLeft size={14} /> Dashboard
       </Link>
       <p className="mt-6 font-mono text-xs tracking-[0.2em] uppercase text-accent-dark">
-        § Reorder · {order.orderNumber}
+        Reorder · {order.orderNumber}
       </p>
       <h1 className="font-display text-4xl font-bold">
         Order it{" "}

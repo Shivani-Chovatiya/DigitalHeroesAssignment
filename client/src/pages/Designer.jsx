@@ -328,7 +328,7 @@ export default function Designer() {
         {/* Canvas */}
         <div>
           <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent-dark mb-2">
-            § Designer
+            Designer
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-bold">
             Design your{" "}

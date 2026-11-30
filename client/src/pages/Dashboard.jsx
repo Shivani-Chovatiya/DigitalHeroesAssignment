@@ -20,7 +20,7 @@
 //   return (
 //     <section className="mx-auto max-w-6xl px-4 py-12">
 //       <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent-dark">
-//         § Dashboard
+//           Dashboard
 //       </p>
 //       <h1 className="font-display text-4xl font-bold">Hi {user.name}</h1>
 
@@ -237,7 +237,7 @@ export default function Dashboard() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
       <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent-dark">
-        § Dashboard
+        Dashboard
       </p>
       <h1 className="font-display text-3xl sm:text-4xl font-bold">
         Hi {user.name.split(" ")[0]}

@@ -73,7 +73,7 @@ export default function Checkout() {
   return (
     <section className="mx-auto max-w-4xl px-4 py-12">
       <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent-dark mb-2">
-        § Checkout
+        Checkout
       </p>
       <h1 className="font-display text-4xl font-bold">
         Review &{" "}
@@ -271,7 +271,7 @@ export default function Checkout() {
 //   return (
 //     <section className="mx-auto max-w-4xl px-4 py-12">
 //       <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent-dark mb-2">
-//         § Checkout
+//           Checkout
 //       </p>
 
 //       <h1 className="font-display text-4xl font-bold">

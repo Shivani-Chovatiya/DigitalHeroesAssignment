@@ -49,7 +49,7 @@ export default function Admin() {
     <section className="mx-auto max-w-6xl px-4 py-12">
       <AdminNav />
       <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent-dark">
-        § Admin · Production
+        Admin · Production
       </p>
       <h1 className="font-display text-4xl font-bold">Job pipeline</h1>
 

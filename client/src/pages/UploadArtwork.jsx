@@ -181,7 +181,7 @@ export default function UploadArtwork() {
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_340px]">
         <div>
           <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent-dark mb-2">
-            § Upload
+            Upload
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-bold">
             Upload your{" "}

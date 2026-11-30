@@ -13,7 +13,7 @@ export default function Home() {
       <section className="bg-ink text-cream">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:py-32">
           <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-4">
-            § 00 · Web-to-print platform
+            00 · Web-to-print platform
           </p>
           <h1 className="font-display text-5xl sm:text-7xl font-bold leading-[1.05] max-w-3xl">
             Print,{" "}
@@ -37,7 +37,7 @@ export default function Home() {
       {/* Product hub */}
       <section className="mx-auto max-w-6xl px-4 pt-20">
         <SectionHeading
-          label="§ 01 · Product hub"
+          label="  01 · Product hub"
           title="Six divisions,"
           accent="one platform."
           text="Pick a range to configure and get an instant price."
@@ -54,7 +54,7 @@ export default function Home() {
       {/* How it works */}
       <section className="mx-auto max-w-6xl px-4 pt-24">
         <SectionHeading
-          label="§ 02 · How it works"
+          label="  02 · How it works"
           title="From idea to"
           accent="print-ready."
         />

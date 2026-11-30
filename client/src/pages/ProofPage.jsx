@@ -91,7 +91,7 @@ export default function ProofPage() {
       </Link>
 
       <p className="mt-6 font-mono text-xs tracking-[0.2em] uppercase text-accent-dark">
-        § Proof · {order.orderNumber}
+        Proof · {order.orderNumber}
       </p>
       <h1 className="font-display text-3xl sm:text-4xl font-bold">
         Check your{" "}
