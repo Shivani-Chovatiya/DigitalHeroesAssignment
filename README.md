@@ -7,7 +7,7 @@ Built for the Digital Heroes PRD (Level 2, 2026 edition).
 |               |                                                              |
 | ------------- | ------------------------------------------------------------ |
 | **Live site** | https://digital-heroes-assignment-gamma.vercel.app           |
-| **API**       | https://digitalheroesassignment-v4n8.onrender.com/api/health |
+| **API**       | https://digital-heroes-assignment-swfn.vercel.app/api/health |
 | **Payments**  | Stripe, **test mode only**                                   |
 
 ---
