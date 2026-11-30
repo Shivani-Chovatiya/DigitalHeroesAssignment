@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import Button from "../ui/Button";
 import { useAuth } from "../../context/AuthContext";
+import Logo from "../Logo";
 
 const links = [
   { to: "/products", label: "Products" },
@@ -23,8 +24,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-cream/90 backdrop-blur border-b border-line">
       <div className="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between">
-        <Link to="/" className="font-display font-bold text-xl">
-          digital<span className="text-accent">.</span>heroes
+        <Link to="/" aria-label="Digital Heroes home">
+          <Logo />
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
