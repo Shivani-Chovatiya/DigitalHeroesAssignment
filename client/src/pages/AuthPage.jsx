@@ -79,7 +79,7 @@ export default function AuthPage({ mode }) {
             {error}
           </p>
         )}
-        <Button type="submit" disabled={busy} className="w-full">
+        <Button type="submit" disabled={busy} className="w-full cursor-pointer">
           {busy ? "Please wait…" : isLogin ? "Sign in" : "Create account"}
         </Button>
       </form>

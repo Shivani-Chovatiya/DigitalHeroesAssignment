@@ -74,6 +74,7 @@ import {
   ShoppingCart,
   Trash2,
   Lock,
+  Loader2,
 } from "lucide-react";
 import api from "../lib/api";
 import { useAuth } from "../context/AuthContext";
@@ -168,7 +169,7 @@ function ProfileForm({ user }) {
           {msg.text}
         </p>
       )}
-      <Button type="submit" disabled={busy}>
+      <Button type="submit" className="cursor-pointer" disabled={busy}>
         {busy ? "Saving…" : "Save profile"}
       </Button>
     </form>
@@ -186,7 +187,9 @@ export default function Dashboard() {
   useEffect(() => {
     api
       .get("/dashboard")
-      .then((r) => setData(r.data))
+      .then((r) => {
+        setData(r.data);
+      })
       .catch(() => setError("Could not load your dashboard"));
   }, []);
 
@@ -224,7 +227,11 @@ export default function Dashboard() {
     ).catch(() => setError("Could not download the invoice"));
 
   if (!data)
-    return <p className="p-10 text-center font-mono">{error || "Loading…"}</p>;
+    return error ? (
+      <p className="p-10 text-center font-mono">{error || "Loading…"}</p>
+    ) : (
+      <Loader2 size={24} className="mx-auto animate-spin text-accent-dark" />
+    );
   const { totals, activeProofs, orders, designs } = data;
 
   return (
@@ -274,7 +281,7 @@ export default function Dashboard() {
                 <Button
                   to={`/orders/${o._id}/proof`}
                   variant="dark"
-                  className="min-h-10 px-5"
+                  className="min-h-10 px-5 cursor-pointer"
                 >
                   Open proof
                 </Button>
@@ -295,7 +302,7 @@ export default function Dashboard() {
             role="tab"
             aria-selected={tab === key}
             onClick={() => setTab(key)}
-            className={`px-4 min-h-11 font-mono text-xs uppercase tracking-wider shrink-0 border-b-2 -mb-px ${tab === key ? "border-accent text-ink font-bold" : "border-transparent text-ink/60 hover:text-ink"}`}
+            className={`cursor-pointer px-4 min-h-11 font-mono text-xs uppercase tracking-wider shrink-0 border-b-2 -mb-px ${tab === key ? "border-accent text-ink font-bold" : "border-transparent text-ink/60 hover:text-ink"}`}
           >
             {label}
           </button>
@@ -353,14 +360,14 @@ export default function Dashboard() {
                         <Button
                           to={`/orders/${o._id}/proof`}
                           variant="outline"
-                          className="min-h-10 px-4 text-sm"
+                          className="min-h-10 px-4 text-sm cursor-pointer"
                         >
                           {o.approvedProof ? "View proof" : "Review proof"}
                         </Button>
                         <Button
                           type="button"
                           variant="outline"
-                          className="min-h-10 px-4 text-sm"
+                          className="min-h-10 px-4 text-sm cursor-pointer"
                           onClick={() => invoice(o)}
                         >
                           <FileText size={15} /> Invoice
@@ -369,7 +376,7 @@ export default function Dashboard() {
                           <>
                             <Button
                               type="button"
-                              className="min-h-10 px-4 text-sm"
+                              className="min-h-10 px-4 text-sm cursor-pointer"
                               disabled={busyId === o._id}
                               onClick={() => oneClickReorder(o)}
                             >
@@ -469,7 +476,7 @@ export default function Dashboard() {
                   <div className="mt-3 flex flex-wrap items-center gap-2">
                     <Button
                       to={`/checkout/${d._id}`}
-                      className="min-h-10 px-4 text-sm"
+                      className="min-h-10 px-4 text-sm cursor-pointer"
                     >
                       <ShoppingCart size={15} /> Order
                     </Button>
@@ -480,7 +487,7 @@ export default function Dashboard() {
                           : `/design/${d.productSlug}?from=${d._id}`
                       }
                       variant="outline"
-                      className="min-h-10 px-4 text-sm"
+                      className="min-h-10 px-4 text-sm cursor-pointer"
                     >
                       <Pencil size={15} />{" "}
                       {d.source === "upload" ? "Replace" : "Edit"}
@@ -497,7 +504,7 @@ export default function Dashboard() {
                         type="button"
                         onClick={() => removeDesign(d)}
                         aria-label={`Delete ${d.name}`}
-                        className="grid place-items-center min-h-10 min-w-10 rounded-full border border-line text-ink/60 hover:border-red-300 hover:text-red-600"
+                        className="cursor-pointer grid place-items-center min-h-10 min-w-10 rounded-full border border-line text-ink/60 hover:border-red-300 hover:text-red-600"
                       >
                         <Trash2 size={16} />
                       </button>

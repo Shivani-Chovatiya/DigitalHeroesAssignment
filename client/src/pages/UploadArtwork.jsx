@@ -6,7 +6,7 @@ import {
   useParams,
   useSearchParams,
 } from "react-router-dom";
-import { ArrowLeft, FileUp, RefreshCw } from "lucide-react";
+import { ArrowLeft, FileUp, Loader2, RefreshCw } from "lucide-react";
 import api from "../lib/api";
 import Button from "../components/ui/Button";
 
@@ -153,8 +153,10 @@ export default function UploadArtwork() {
   };
 
   if (!product || !config)
-    return (
+    return msg.text ? (
       <p className="p-10 text-center font-mono">{msg.text || "Loading…"}</p>
+    ) : (
+      <Loader2 size={24} className="mx-auto animate-spin text-accent-dark" />
     );
 
   const b = product.print.bleedMm;
@@ -203,7 +205,7 @@ export default function UploadArtwork() {
                 setDragging(false);
                 handleFile(e.dataTransfer.files[0]);
               }}
-              className={`mt-6 w-full min-h-72 flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-10 text-center transition-colors ${dragging ? "border-accent bg-accent/10" : "border-line bg-white/60 hover:border-accent"}`}
+              className={`cursor-pointer mt-6 w-full min-h-72 flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-10 text-center transition-colors ${dragging ? "border-accent bg-accent/10" : "border-line bg-white/60 hover:border-accent"}`}
             >
               <FileUp size={40} className="text-accent-dark" />
               <span className="font-display text-xl font-bold">
@@ -308,7 +310,7 @@ export default function UploadArtwork() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="mt-3 min-h-10 px-4 text-sm"
+                  className="cursor-pointer mt-3 min-h-10 px-4 text-sm"
                   disabled={busy}
                   onClick={() => inputRef.current.click()}
                 >
@@ -346,7 +348,7 @@ export default function UploadArtwork() {
                       setFit(v);
                       setSavedId(null);
                     }}
-                    className={`min-h-11 rounded-xl border p-3 text-left ${fit === v ? "border-accent bg-accent/10" : "border-line hover:border-accent"}`}
+                    className={`cursor-pointer min-h-11 rounded-xl border p-3 text-left ${fit === v ? "border-accent bg-accent/10" : "border-line hover:border-accent"}`}
                   >
                     <span className="block font-display text-sm font-bold">
                       {label}
@@ -399,7 +401,7 @@ export default function UploadArtwork() {
 
           <Button
             type="button"
-            className="w-full"
+            className="w-full cursor-pointer"
             disabled={!analysis || blocked || saving || !!savedId}
             onClick={useArtwork}
           >
@@ -415,7 +417,7 @@ export default function UploadArtwork() {
             <Button
               to={`/checkout/${savedId}`}
               variant="dark"
-              className="w-full"
+              className="w-full cursor-pointer"
             >
               Continue to checkout
             </Button>

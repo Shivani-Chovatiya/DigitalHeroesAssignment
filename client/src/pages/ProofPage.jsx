@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, CheckCircle2, PencilLine, Upload } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Loader2,
+  PencilLine,
+  Upload,
+} from "lucide-react";
 import api from "../lib/api";
 import { formatDate } from "../lib/format";
 import Button from "../components/ui/Button";
@@ -60,7 +66,10 @@ export default function ProofPage() {
 
   if (error && !order)
     return <p className="p-10 text-center text-red-600">{error}</p>;
-  if (!order) return <p className="p-10 text-center font-mono">Loading…</p>;
+  if (!order)
+    return (
+      <Loader2 size={24} className="mx-auto animate-spin text-accent-dark" />
+    );
 
   const latest = proofs[proofs.length - 1];
   const current = proofs.find((p) => p.version === selected);
@@ -114,7 +123,7 @@ export default function ProofPage() {
               {previous && (
                 <button
                   onClick={() => setCompare(!compare)}
-                  className="font-mono text-xs uppercase underline text-accent-dark"
+                  className="cursor-pointer font-mono text-xs uppercase underline text-accent-dark"
                 >
                   {compare
                     ? "Hide compare"
@@ -160,7 +169,7 @@ export default function ProofPage() {
                 <li key={p._id}>
                   <button
                     onClick={() => setSelected(p.version)}
-                    className={`w-full text-left p-4 ${p.version === selected ? "bg-accent/10" : ""}`}
+                    className={`cursor-pointer w-full text-left p-4 ${p.version === selected ? "bg-accent/10" : ""}`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-display font-bold">
@@ -235,7 +244,7 @@ export default function ProofPage() {
                   <Button
                     to={`/design/${item.productSlug}${query}`}
                     state={{ config: item.config }}
-                    className="w-full"
+                    className="cursor-pointer w-full"
                   >
                     <PencilLine size={16} /> Edit design
                   </Button>
@@ -244,7 +253,7 @@ export default function ProofPage() {
                   to={`/upload/${item.productSlug}${query}`}
                   state={{ config: item.config }}
                   variant={isUpload ? "primary" : "outline"}
-                  className="w-full"
+                  className="cursor-pointer w-full"
                 >
                   <Upload size={16} />{" "}
                   {isUpload
@@ -270,7 +279,7 @@ export default function ProofPage() {
                 <Button
                   type="button"
                   disabled={!confirmed || busy}
-                  className="w-full"
+                  className="cursor-pointer w-full"
                   onClick={() =>
                     act(() =>
                       api.post(`/proofs/${latest._id}/approve`, {
@@ -286,7 +295,7 @@ export default function ProofPage() {
                   <Button
                     type="button"
                     variant="outline"
-                    className="w-full"
+                    className="cursor-pointer w-full"
                     onClick={() => setChanging(true)}
                   >
                     Request changes
@@ -305,7 +314,7 @@ export default function ProofPage() {
                       type="button"
                       variant="dark"
                       disabled={busy || note.trim().length < 5}
-                      className="w-full"
+                      className="cursor-pointer w-full"
                       onClick={() =>
                         act(() =>
                           api.post(`/proofs/${latest._id}/request-changes`, {

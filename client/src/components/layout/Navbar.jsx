@@ -41,7 +41,11 @@ export default function Navbar() {
             Sign in
           </Button> */}
           {user ? (
-            <Button variant="dark" onClick={logout} className="min-h-10 px-5">
+            <Button
+              variant="dark"
+              onClick={logout}
+              className="min-h-10 px-5 cursor-pointer"
+            >
               Logout
             </Button>
           ) : (
@@ -52,7 +56,7 @@ export default function Navbar() {
         </nav>
 
         <button
-          className="md:hidden p-2"
+          className="md:hidden p-2 cursor-pointer"
           onClick={() => setOpen(!open)}
           aria-label="Menu"
         >

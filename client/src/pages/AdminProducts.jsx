@@ -5,6 +5,7 @@ import { toast } from "../lib/alert";
 import AdminNav from "../components/AdminNav";
 import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
+import { Loader2 } from "lucide-react";
 
 const tiersToText = (t) => t.map((x) => `${x.minQty}:${x.percent}`).join(", ");
 const textToTiers = (s) =>
@@ -137,7 +138,12 @@ function ProductCard({ product, onSaved }) {
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-4">
-        <Button type="button" disabled={busy} onClick={save}>
+        <Button
+          type="button"
+          className="cursor-pointer"
+          disabled={busy}
+          onClick={save}
+        >
           {busy ? "Saving…" : "Save changes"}
         </Button>
         {err && (
@@ -179,7 +185,7 @@ export default function AdminProducts() {
         </p>
       )}
       {!products ? (
-        <p className="mt-6 font-mono">Loading…</p>
+        <Loader2 size={24} className="mx-auto animate-spin text-accent-dark" />
       ) : (
         <ul className="mt-6 space-y-4">
           {products.map((p) => (

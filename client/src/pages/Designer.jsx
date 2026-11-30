@@ -7,7 +7,14 @@ import {
   useSearchParams,
 } from "react-router-dom";
 import { Canvas } from "fabric";
-import { ArrowLeft, ImagePlus, Save, Trash2, Type } from "lucide-react";
+import {
+  ArrowLeft,
+  ImagePlus,
+  Loader2,
+  Save,
+  Trash2,
+  Type,
+} from "lucide-react";
 import api from "../lib/api";
 import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
@@ -56,7 +63,7 @@ export default function Designer() {
   const reviseOrder = params.get("order"); // order being revised
   const navigate = useNavigate();
   const [loadedDesign, setLoadedDesign] = useState(null);
-  console.log(params, fromId);
+
   // 1. Load the product; use the config from the calculator, or defaults after a refresh
   useEffect(() => {
     (async () => {
@@ -68,7 +75,6 @@ export default function Designer() {
         const s = data.size;
         const c = loaded?.config || state?.config || {};
         setProduct(data);
-        console.log("loaded design", loaded, data, fromId);
         setLoadedDesign(loaded);
         setConfig({
           width: clampNum(c.width, s.minWidth, s.maxWidth, s.defaultWidth),
@@ -297,8 +303,10 @@ export default function Designer() {
   };
 
   if (!product || !config) {
-    return (
+    return msg.text ? (
       <p className="p-10 text-center font-mono">{msg.text || "Loading…"}</p>
+    ) : (
+      <Loader2 size={24} className="mx-auto animate-spin text-accent-dark" />
     );
   }
 
@@ -381,6 +389,7 @@ export default function Designer() {
               <Button
                 type="button"
                 variant="outline"
+                className="cursor-pointer"
                 onClick={() => fileRef.current.click()}
               >
                 <ImagePlus size={16} /> Logo
@@ -390,6 +399,7 @@ export default function Designer() {
                 variant="outline"
                 onClick={onDelete}
                 disabled={!sel}
+                className="cursor-pointer"
               >
                 <Trash2 size={16} /> Delete
               </Button>
@@ -482,7 +492,7 @@ export default function Designer() {
             type="button"
             onClick={onSave}
             disabled={saving}
-            className="w-full"
+            className="w-full cursor-pointer"
           >
             <Save size={16} />{" "}
             {saving
@@ -499,7 +509,7 @@ export default function Designer() {
             <Button
               to={`/checkout/${savedId}`}
               variant="dark"
-              className="w-full"
+              className="w-full cursor-pointer"
             >
               Continue to checkout
             </Button>

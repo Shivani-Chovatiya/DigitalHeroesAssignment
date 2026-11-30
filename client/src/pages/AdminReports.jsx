@@ -77,7 +77,7 @@ export default function AdminReports() {
               key={d}
               onClick={() => setDays(d)}
               aria-pressed={days === d}
-              className={`min-h-10 px-4 rounded-full border font-mono text-xs uppercase ${days === d ? "bg-ink text-cream border-ink" : "border-line hover:border-accent"}`}
+              className={`cursor-pointer min-h-10 px-4 rounded-full border font-mono text-xs uppercase ${days === d ? "bg-ink text-cream border-ink" : "border-line hover:border-accent"}`}
             >
               {d} days
             </button>
@@ -238,7 +238,12 @@ export default function AdminReports() {
                 value={to}
                 onChange={(e) => setTo(e.target.value)}
               />
-              <Button type="button" variant="dark" onClick={exportCsv}>
+              <Button
+                type="button"
+                variant="dark"
+                className="cursor-pointer"
+                onClick={exportCsv}
+              >
                 <Download size={16} /> Export CSV
               </Button>
             </div>

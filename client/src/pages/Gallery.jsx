@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 import api from "../lib/api";
 import { divisions } from "../data/divisions";
 import SectionHeading from "../components/ui/SectionHeading";
@@ -36,7 +36,7 @@ export default function Gallery() {
       key={value}
       onClick={() => setDivision(value)}
       aria-pressed={division === value}
-      className={`min-h-10 px-4 rounded-full border font-mono text-xs uppercase tracking-wider shrink-0 transition-colors ${division === value ? "bg-ink text-cream border-ink" : "border-line hover:border-accent"}`}
+      className={`cursor-pointer min-h-10 px-4 rounded-full border font-mono text-xs uppercase tracking-wider shrink-0 transition-colors ${division === value ? "bg-ink text-cream border-ink" : "border-line hover:border-accent"}`}
     >
       {label}
     </button>
@@ -66,7 +66,7 @@ export default function Gallery() {
         </p>
       )}
       {!items ? (
-        <p className="mt-8 font-mono">Loading…</p>
+        <Loader2 size={24} className="mx-auto animate-spin text-accent-dark" />
       ) : items.length === 0 ? (
         <p className="mt-8 text-ink/70">No work in this family yet.</p>
       ) : (
@@ -75,7 +75,7 @@ export default function Gallery() {
             <li key={it._id} className="mb-4 break-inside-avoid">
               <button
                 onClick={() => setOpen(it)}
-                className="group block w-full text-left rounded-2xl overflow-hidden border border-line bg-white/60"
+                className="cursor-pointer group block w-full text-left rounded-2xl overflow-hidden border border-line bg-white/60"
               >
                 <img
                   src={galleryImage(it._id)}
@@ -109,7 +109,7 @@ export default function Gallery() {
             autoFocus
             aria-label="Close"
             onClick={() => setOpen(null)}
-            className="absolute top-4 right-4 p-2 text-cream"
+            className="cursor-pointer absolute top-4 right-4 p-2 text-cream"
           >
             <X size={28} />
           </button>

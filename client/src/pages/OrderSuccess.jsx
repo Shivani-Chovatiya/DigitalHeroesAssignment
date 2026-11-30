@@ -60,7 +60,11 @@ export default function OrderSuccess() {
 
       <div className="mt-8 flex justify-center gap-3">
         {!paid && (
-          <Button type="button" onClick={() => setAttempt(attempt + 1)}>
+          <Button
+            type="button"
+            className="cursor-pointer"
+            onClick={() => setAttempt(attempt + 1)}
+          >
             Check again
           </Button>
         )}

@@ -5,6 +5,7 @@ import { formatDate, formatPaise } from "../lib/format";
 import { confirmAction, toast } from "../lib/alert";
 import AdminNav from "../components/AdminNav";
 import Input from "../components/ui/Input";
+import { Loader2 } from "lucide-react";
 
 export default function AdminUsers() {
   const { user: me } = useAuth();
@@ -96,7 +97,10 @@ export default function AdminUsers() {
             {!users ? (
               <tr>
                 <td className="p-4" colSpan={6}>
-                  Loading…
+                  <Loader2
+                    size={24}
+                    className="mx-auto animate-spin text-accent-dark"
+                  />
                 </td>
               </tr>
             ) : (
@@ -167,7 +171,7 @@ export default function AdminUsers() {
                                 },
                           )
                         }
-                        className={`min-h-10 px-3 rounded-full border font-mono text-xs uppercase disabled:opacity-40 ${u.disabled ? "border-line" : "border-accent text-accent-dark"}`}
+                        className={`cursor-pointer min-h-10 px-3 rounded-full border font-mono text-xs uppercase disabled:opacity-40 ${u.disabled ? "border-line" : "border-accent text-accent-dark"}`}
                       >
                         {u.disabled ? "Disabled" : "Active"}
                       </button>

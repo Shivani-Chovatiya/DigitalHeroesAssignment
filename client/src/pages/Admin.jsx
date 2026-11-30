@@ -135,7 +135,7 @@ export default function Admin() {
                   <td className="p-3">
                     {o.proofCount === 0 ? (
                       <button
-                        className="underline text-accent-dark"
+                        className="underline text-accent-dark cursor-pointer"
                         onClick={() =>
                           run(() =>
                             api.post(`/admin/orders/${o._id}/proofs`, {}),

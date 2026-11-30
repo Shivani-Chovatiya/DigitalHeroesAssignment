@@ -122,7 +122,7 @@ export default function AdminGallery() {
           />
         </label>
         <div className="md:col-span-2 flex items-center gap-4">
-          <Button type="submit" disabled={busy}>
+          <Button type="submit" disabled={busy} className="cursor-pointer">
             {busy ? "Uploading…" : "Add to gallery"}
           </Button>
           {msg.text && (
@@ -161,7 +161,7 @@ export default function AdminGallery() {
                 <button
                   aria-label={`Delete ${it.title}`}
                   onClick={() => remove(it)}
-                  className="p-2 hover:text-red-600"
+                  className="p-2 hover:text-red-600 cursor-pointer"
                 >
                   <Trash2 size={16} />
                 </button>

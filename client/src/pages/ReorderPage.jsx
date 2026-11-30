@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 import api from "../lib/api";
 import useDebounce from "../hooks/useDebounce";
 import Button from "../components/ui/Button";
@@ -71,7 +71,11 @@ export default function ReorderPage() {
   };
 
   if (!order || !product)
-    return <p className="p-10 text-center font-mono">{error || "Loading…"}</p>;
+    return error ? (
+      <p className="p-10 text-center font-mono">{error || "Loading…"}</p>
+    ) : (
+      <Loader2 size={24} className="mx-auto animate-spin text-accent-dark" />
+    );
   const it = order.items[0];
 
   return (
@@ -123,7 +127,7 @@ export default function ReorderPage() {
           )}
           <Button
             type="button"
-            className="w-full"
+            className="cursor-pointer w-full"
             disabled={!quote || busy}
             onClick={go}
           >

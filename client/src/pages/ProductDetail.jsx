@@ -332,7 +332,7 @@
 // }
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 import api from "../lib/api";
 import { formatPaise } from "../lib/format";
 import useDebounce from "../hooks/useDebounce";
@@ -384,7 +384,11 @@ export default function ProductDetail() {
   }, [debounced, slug]);
 
   if (!product || !config) {
-    return <p className="p-10 text-center font-mono">{error || "Loading…"}</p>;
+    return error ? (
+      <p className="p-10 text-center font-mono">{error}</p>
+    ) : (
+      <Loader2 size={24} className="mx-auto animate-spin text-accent-dark" />
+    );
   }
 
   const { size } = product;
@@ -591,7 +595,7 @@ export default function ProductDetail() {
                 to={`/upload/${slug}`}
                 state={{ config: ready, quote }}
                 variant="outline"
-                className="w-full"
+                className="w-full cursor-pointer"
               >
                 Upload finished artwork
               </Button>
@@ -602,7 +606,7 @@ export default function ProductDetail() {
               <Button
                 to={`/design/${slug}`}
                 state={{ config: ready, quote }}
-                className="w-full"
+                className="w-full cursor-pointer"
               >
                 Continue to design
               </Button>
@@ -610,7 +614,7 @@ export default function ProductDetail() {
                 to={`/upload/${slug}`}
                 state={{ config: ready, quote }}
                 variant="outline"
-                className="w-full"
+                className="w-full cursor-pointer"
               >
                 Upload finished artwork
               </Button>

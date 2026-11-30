@@ -14,7 +14,7 @@ export default function Button({
   children,
   ...props
 }) {
-  const cls = `inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-full font-display font-medium transition-colors duration-200 ${styles[variant]} ${className}`;
+  const cls = `inline-flex cursor-pointer items-center justify-center gap-2 min-h-11 px-6 rounded-full font-display font-medium transition-colors duration-200 ${styles[variant]} ${className}`;
   return to ? (
     <Link to={to} className={cls} {...props}>
       {children}

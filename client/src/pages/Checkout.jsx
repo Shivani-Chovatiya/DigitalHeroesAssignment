@@ -147,7 +147,7 @@ export default function Checkout() {
             type="button"
             onClick={pay}
             disabled={busy}
-            className="w-full mt-4"
+            className="w-full mt-4 cursor-pointer"
           >
             <Lock size={16} />{" "}
             {busy ? "Redirecting…" : "Pay securely with Stripe"}

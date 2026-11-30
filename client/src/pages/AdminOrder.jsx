@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   Download,
   FileArchive,
+  Loader2,
   Lock,
   Play,
   Upload,
@@ -69,8 +70,10 @@ export default function AdminOrder() {
   };
 
   if (!job)
-    return (
+    return msg.text ? (
       <p className="p-10 text-center font-mono">{msg.text || "Loading…"}</p>
+    ) : (
+      <Loader2 size={24} className="mx-auto animate-spin text-accent-dark" />
     );
   const { order, proofs, placeholders, files } = job;
   const item = order.items[0];
@@ -154,7 +157,7 @@ export default function AdminOrder() {
               </p>
               <Button
                 type="button"
-                className="mt-4"
+                className="mt-4 cursor-pointer"
                 disabled={!!busy}
                 onClick={() =>
                   run(
@@ -214,6 +217,7 @@ export default function AdminOrder() {
                 type="button"
                 variant="dark"
                 disabled={!!busy}
+                className="cursor-pointer"
                 onClick={() =>
                   downloadFile(
                     `/admin/orders/${id}/files.zip`,
@@ -261,7 +265,7 @@ export default function AdminOrder() {
                       </span>
                       <button
                         aria-label={`Download ${f.filename}`}
-                        className="p-2 hover:text-accent-dark shrink-0"
+                        className="p-2 hover:text-accent-dark shrink-0 cursor-pointer"
                         onClick={() =>
                           downloadFile(
                             `/admin/files/${f._id}`,
