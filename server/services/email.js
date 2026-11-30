@@ -84,10 +84,18 @@ function getTransport() {
   return transportPromise;
 }
 
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
+  },
+});
+
 exports.sendMail = async ({ to, subject, html, text }) => {
   try {
-    const transport = await getTransport();
-    if (!transport) {
+    // const transport = await getTransport();
+    if (!transporter) {
       console.warn("Email skipped: no transport configured");
       return;
     }
@@ -95,7 +103,7 @@ exports.sendMail = async ({ to, subject, html, text }) => {
       console.warn(`Email skipped ("${subject}"): missing 'to' address`);
       return;
     }
-    const info = await transport.sendMail({
+    const info = await transporter.sendMail({
       from:
         process.env.MAIL_FROM || `"Digital Heroes" <${process.env.SMTP_USER}>`,
       to,
