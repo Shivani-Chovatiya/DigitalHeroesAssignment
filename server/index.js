@@ -43,10 +43,10 @@ connectDB();
 // app.listen(process.env.PORT || 5000, () => console.log("Server running"));
 // });
 
-// app.listen(process.env.PORT || 5000, () => {
-//   startUploadCleanup();
-//   console.log(`Server running on port ${process.env.PORT || 5000}`);
-// });
-startUploadCleanup(); // if you still want it to run
-
-module.exports = app;
+app.listen(process.env.PORT || 5000, () => {
+  startUploadCleanup();
+  console.log(`Server running on port ${process.env.PORT || 5000}`);
+});
+// startUploadCleanup(); // if you still want it to run
+//
+// module.exports = app;
